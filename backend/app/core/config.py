@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     max_json_bytes: int = Field(default=12 * 1024 * 1024, gt=0)
     #: Deepest accepted JSON nesting (the API's deepest request model needs < 8).
     max_json_depth: int = Field(default=32, ge=4)
+    #: ``BIOPILOT_KG_SIMILARITY_TOP_K``: in the knowledge graph each experiment keeps a
+    #: ``shares_conditions`` edge to at most this many of its most similar experiments
+    #: (PERFORMANCE.md §10); ``0`` keeps every pair above the similarity threshold.
+    kg_similarity_top_k: int = Field(default=10, ge=0)
     claude_model: str = "claude-opus-5-5"
     claude_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
     force_rules_mode: bool = False

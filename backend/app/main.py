@@ -25,7 +25,7 @@ from app.core.limits import RequestLimitMiddleware, SecurityHeadersMiddleware
 from app.core.router import router as system_router
 from app.eln.router import router as eln_router
 from app.memory.router import router as memory_router
-from app.memory.service import sync_search_index
+from app.memory.service import configure_knowledge_graph, sync_search_index
 from app.partner.router import router as partner_router
 from app.wiring import install as install_memory_fact_providers
 
@@ -70,6 +70,7 @@ def create_app(settings: Settings | None = None, database: Database | None = Non
     )
     app.state.db = db
     install_memory_fact_providers()
+    configure_knowledge_graph(db.engine, similarity_top_k=settings.kg_similarity_top_k)
     app.add_middleware(
         RequestLimitMiddleware,
         max_request_bytes=settings.max_request_bytes,
