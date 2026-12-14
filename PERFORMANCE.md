@@ -12,8 +12,8 @@
 |---|---|---:|---:|---:|---|
 | 그래프 | `GET …/graph` (derived_from) | 753 | 99 (186) | ×7.6 | OK |
 | 그래프 | `GET …/graph` (전체 관계) | 12,096 | 1,559 (1,631) | ×7.8 | OK |
-| 그래프 | `GET …/knowledge-graph` 첫 구성(캐시 없음) | 19,927 | **3,362** (3,811) | ×5.9 | **미달** |
-| 그래프 | `GET …/knowledge-graph` 캐시 있음 | 2,002 | 1,886 (1,924) | ×1.1 | OK |
+| 그래프 | `GET …/knowledge-graph` 첫 구성(캐시 없음) | 19,927 | **3,362** (3,811); top-k 적용 후 **2,589** (2,815)¹ | ×5.9 | **미달** (§10) |
+| 그래프 | `GET …/knowledge-graph` 캐시 있음 | 2,002 | 1,886 (1,924); top-k 적용 후 718¹ | ×1.1 | OK |
 | 그래프 | `GET …/timeline` | 689 | 60 (65) | ×11.6 | OK |
 | FTS | 색인 전체 재구축(시작 경로) | 26,459 | 1,061 (1,108) | ×24.9 | OK |
 | FTS | `POST knowledge-notes` (쓰기 + 증분 색인) | 22 | 12 (18) | ×1.9 | OK |
@@ -29,6 +29,7 @@
   재구축 35 s …)는 다른 호스트에서 잰 값이라 위 "수정 전" 열과 절대값이 다르다. 위 표의 전후 두 열은 **같은 호스트에서
   수정 전 코드(커밋 `07dd14e`)와 수정 후 코드를 같은 데이터베이스 사본으로** 잰 값이다.
 - 미달 2건(지식 그래프 첫 구성, 실패 아카이브)의 이유와 남은 일은 §8.
+- ¹ 2026-12-14 다른 호스트에서 잰 값(같은 호스트에서 top-k 이전 3,467 / 1,888 ms) — §10.
 
 ## 1. 재현 (명령어 한 줄)
 
@@ -238,7 +239,7 @@ vs 12.8 s(대체 지점 밖에서 0단계가 이미 새 코드를 쓰는 부분 
 
 ## 8. 미달 항목 — 왜, 무엇이 남았나
 
-### 지식 그래프 첫 구성 3.4 s (캐시 있으면 1.9 s)
+### 지식 그래프 첫 구성 3.4 s (캐시 있으면 1.9 s) — 2026-12-14 top-k로 2.6 s / 0.7 s, §10
 
 - **왜**: 응답 자체가 크다. 노드 4,371개 · 간선 103,819개 · JSON 17 MB이고, 그중 `shares_conditions` 간선이 76,073개(73%)다.
   합성 실험이 7개 조건 블록의 변형이라 유사도 0.9 이상인 쌍이 실제로 그만큼 많다. 남은 시간은 출력에 비례한다(첫 번째
@@ -246,7 +247,7 @@ vs 12.8 s(대체 지점 밖에서 0단계가 이미 새 코드를 쓰는 부분 
   — 간선 10만 개의 Pydantic 변환 ≈ 1.1 s, 직렬화 ≈ 0.15 s, 클라이언트 JSON 파싱 ≈ 0.3–0.5 s).
 - **남은 일**(출력이 바뀌므로 이번 범위 밖, 결정 필요):
   1. 지식 그래프의 `shares_conditions`를 연구 그래프처럼 **선택적 관계**로(`relations=` 파라미터) — 기본 응답이 ⅓로.
-  2. 실험당 유사 이웃 상위 k개만 간선으로(예: k=10).
+  2. 실험당 유사 이웃 상위 k개만 간선으로(예: k=10). → **채택·구현(§10)**
   3. 화면 기본값을 `focus`+`radius` 하위 그래프로(이미 지원) — 전체 그래프를 한 번에 그리지 않기.
   4. (출력 유지) 간선을 Pydantic 모델 대신 직렬화 전용 경로로 — FastAPI 응답 계층 변경이라 별도 검토.
 - 캐시로 덮는 방법(시작 시 미리 구성)은 원칙상 쓰지 않았다. 첫 구성은 프로세스 시작 후·롤백 직후 한 번만 일어난다.
@@ -267,6 +268,37 @@ vs 12.8 s(대체 지점 밖에서 0단계가 이미 새 코드를 쓰는 부분 
 |---|---|
 | eln | `_to_outs()` 일괄 변환, `get_experiments`·`get_datasets`·`list_project_datasets`·`get_dataset_contents`, 인덱스 `ix_eln_datasets_supersedes_dataset_id` (+ Alembic `0003_dataset_supersedes_index`) |
 | analysis | `metrics_view.py`(지표 뷰), `get_metrics_many`·`get_metrics_and_heads_many`·`latest_result_refs_many`·`latest_result_ids_many`·`get_result_heads`, DTO `ResultHead`, Records 일괄 |
-| memory | 유사도 가지치기·벡터화(`similar_pairs`, `similar_pairs_bruteforce`는 명세로 유지), `changed_keys`/`changed_condition_keys`, FTS 보조 테이블·일괄 동기화, `experiment_vocabs`/`dataset_vocabs`, 포트 일괄 메서드, 실패 아카이브 조상 집합, 지식 그래프 prefetch |
-| core | `wiring.py` 일괄 포트 구현, `bench_scale.py` `--db/--dump/--compare` |
+| memory | KG 유사도 간선 실험별 상위 k(`top_k_pairs`, `configure_knowledge_graph`), 유사도 가지치기·벡터화(`similar_pairs`, `similar_pairs_bruteforce`는 명세로 유지), `changed_keys`/`changed_condition_keys`, FTS 보조 테이블·일괄 동기화, `experiment_vocabs`/`dataset_vocabs`, 포트 일괄 메서드, 실패 아카이브 조상 집합, 지식 그래프 prefetch |
+| core | `config.py` `kg_similarity_top_k`, `main.py`에서 적용, `wiring.py` 일괄 포트 구현, `bench_scale.py` `--db/--dump/--compare` |
 | tests | `tests/perf_reference.py`(수정 전 구현), `tests/test_perf_equivalence.py`, `tests/perf_stages.py`, `tests/test_bench_scale.py` |
+
+## 10. 지식 그래프 유사도 간선: 실험별 상위 k개 (2026-12-14)
+
+§8의 남은 일 2번을 채택했다(사용자 결정). 기능을 끄지 않고 `shares_conditions` 간선 수를 실험 수에 비례하게 묶는다.
+**지식 그래프의 출력이 의도적으로 바뀐다**(이 항목만 — 연구 그래프 `/graph?relations=shares_conditions`는 모든 쌍 그대로).
+
+- **규칙** (`memory/knowledge_graph.py: top_k_pairs`): 유사도 ≥ 0.9인 쌍 가운데, 두 실험 중 **적어도 한쪽의 상위 k개 이웃**에
+  드는 쌍만 남긴다(점수 내림차순, 같은 점수는 작은 실험 id 먼저 — 결정론적). 간선 ≤ k·n, 유사한 실험이 하나라도 있던
+  실험은 간선을 하나 이상 유지한다. 점수·쌍 계산(`similar_pairs`)은 그대로.
+- **설정**: `BIOPILOT_KG_SIMILARITY_TOP_K`(기본 10, `0` = 제한 없음 — 이전 동작). 앱 시작 시
+  `memory.configure_knowledge_graph(engine, similarity_top_k=…)`로 엔진별로 적용되고, 값이 바뀌면 그 엔진의 그래프 캐시를 버린다.
+- **k 측정** (같은 1000 실험 DB, 새 호스트, 5회 중앙값, HTTP + 클라이언트 JSON 파싱 포함):
+
+| k | 첫 구성 ms (최대) | 캐시 ms | 간선 전체 | `shares_conditions` | 응답 크기 |
+|---:|---:|---:|---:|---:|---:|
+| 제한 없음(이전) | 3,467 (4,221) | 1,888 | 103,819 | 76,073 | 17.1 MB |
+| 50 | 3,174 (3,916) | 1,284 | 56,800 | 29,054 | 10.9 MB |
+| 20 | 2,573 (2,673) | 755 | 39,357 | 11,611 | 8.6 MB |
+| **10 (기본)** | **2,589 (2,815)** | **718** | 33,682 | 5,936 | 7.8 MB |
+| 5 | 2,408 (3,039) | 624 | 30,854 | 3,108 | 7.5 MB |
+| 3 | 2,240 (3,131) | 631 | 29,644 | 1,898 | 7.3 MB |
+
+  모든 k에서 유사도 간선이 있는 실험은 1,007/1,007. k ≤ 20에서는 시간이 거의 같고(유사도 간선이 더는 지배적이지 않음)
+  k = 50부터 다시 커진다. **k = 10**: k = 5와 비용 차이가 잡음 범위인데 실험당 평균 유사 이웃 ≈ 12개를 남긴다.
+- **결과**: 첫 구성 3.47 → 2.59 s, 캐시 1.89 → 0.72 s, 응답 17.1 → 7.8 MB. **첫 구성은 여전히 2초 미달.** k = 10 내역(서비스
+  수준): 일괄 읽기 0.3–0.4 s, 이벤트 적용 0.4–1.1 s(GC로 흔들림), 유사도 0.2–0.3 s + 상위 k 선택 0.1 s + 파생 간선, 스냅샷
+  0.5–0.75 s. 남은 간선 ≈ 28k개(조건·분석물·결과·계보)는 그래프의 본 내용이다. 더 줄이려면 §8의 3·4번(화면 기본을
+  `focus` 하위 그래프로, 간선 직렬화 경로)이 남는다.
+- **테스트**: `app/memory/tests/test_kg_similarity_top_k.py` — 무작위 쌍에서 결과 = 실험별 상위 k의 합집합(전수 계산과
+  비교), 순서·점수 보존, ≤ k·n, 연결 유지, 설정 → API 반영, 연구 그래프는 제한 없음. 출력 동일성 테스트
+  (`tests/test_perf_equivalence.py`)는 이전 구현과 최적화 구현에 같은 k를 적용해 비교하므로 그대로 통과한다.
