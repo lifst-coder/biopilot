@@ -15,7 +15,7 @@ from collections.abc import Iterable
 from typing import Any
 
 import networkx as nx
-from sqlalchemy import select
+from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from app.core.audit import Actor, record_event
@@ -88,6 +88,7 @@ __all__ = [
     "compare_conditions",
     "condition_changes",
     "condition_history",
+    "configure_knowledge_graph",
     "create_digest",
     "create_knowledge_note",
     "diff",
@@ -218,6 +219,12 @@ def get_graph(
         edges=edges,
         roots=roots,
     )
+
+
+def configure_knowledge_graph(engine: Engine, *, similarity_top_k: int) -> None:
+    """Set how many most-similar experiments each experiment links to in the knowledge
+    graph (``0``: every pair above the threshold). Called once at the composition root."""
+    kg.configure(engine, similarity_top_k=similarity_top_k or None)
 
 
 def get_knowledge_graph(

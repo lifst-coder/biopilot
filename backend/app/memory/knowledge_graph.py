@@ -20,6 +20,7 @@ table, so a rolled-back transaction triggers a rebuild instead of serving phanto
 
 from __future__ import annotations
 
+import heapq
 import threading
 import weakref
 from collections import Counter
@@ -63,6 +64,11 @@ from app.memory.schemas import (
 
 #: Experiments whose condition-vector similarity reaches this get a ``shares_conditions`` edge.
 SHARES_CONDITIONS_THRESHOLD = 0.9
+#: Default ``k`` of :func:`top_k_pairs`: each experiment keeps a ``shares_conditions`` edge to
+#: its ``k`` most similar experiments (above the threshold), so the edge count grows with the
+#: number of experiments, not with the number of similar pairs. Chosen by measurement
+#: (PERFORMANCE.md §10); ``BIOPILOT_KG_SIMILARITY_TOP_K`` overrides it, ``0`` keeps every pair.
+DEFAULT_SIMILARITY_TOP_K = 10
 
 EdgeKey = tuple[str, str, str]
 
@@ -108,10 +114,12 @@ class _State:
     proposals: dict[int, ProposalFact] = field(default_factory=dict)
     last_event_id: int = 0
     last_event_sig: tuple[str, int] | None = None
+    similarity_top_k: int | None = DEFAULT_SIMILARITY_TOP_K
     lock: threading.Lock = field(default_factory=threading.Lock)
 
 
 _cache: weakref.WeakKeyDictionary[Engine, dict[int, _State]] = weakref.WeakKeyDictionary()
+_top_k: weakref.WeakKeyDictionary[Engine, int | None] = weakref.WeakKeyDictionary()
 _cache_lock = threading.Lock()
 
 
@@ -124,6 +132,38 @@ def reset_cache() -> None:
     """Drop every cached graph (tests / admin)."""
     with _cache_lock:
         _cache.clear()
+
+
+def configure(engine: Engine, *, similarity_top_k: int | None) -> None:
+    """Set ``k`` of :func:`top_k_pairs` for graphs of ``engine`` (``None``: every pair).
+
+    Drops that engine's cached graphs, so the next read rebuilds them with the new ``k``.
+    """
+    if similarity_top_k is not None and similarity_top_k < 1:
+        raise ValueError("similarity_top_k must be ≥ 1 or None")
+    with _cache_lock:
+        _top_k[engine] = similarity_top_k
+        _cache.pop(engine, None)
+
+
+def top_k_pairs(pairs: list[tuple[int, int, float]], k: int | None) -> list[tuple[int, int, float]]:
+    """``pairs`` that are among the ``k`` most similar of at least one of their experiments.
+
+    Neighbours are ranked by score (highest first), ties by the smaller experiment id, so
+    the selection is deterministic. Each experiment contributes at most ``k`` pairs, so at
+    most ``k · n`` remain; order of ``pairs`` is kept. ``k=None`` keeps every pair.
+    """
+    if k is None:
+        return pairs
+    ranked: dict[int, list[tuple[float, int]]] = {}
+    for a, b, score in pairs:
+        ranked.setdefault(a, []).append((-score, b))
+        ranked.setdefault(b, []).append((-score, a))
+    keep: set[tuple[int, int]] = set()
+    for exp_id, neighbours in ranked.items():
+        for _, other in heapq.nsmallest(k, neighbours):
+            keep.add((min(exp_id, other), max(exp_id, other)))
+    return [p for p in pairs if (p[0], p[1]) in keep]
 
 
 # ------------------------------------------------------------ graph building
@@ -456,7 +496,8 @@ class _Builder:
     def recompute_derived(self) -> None:
         self.clear("derived:shares_conditions")
         exps = list(self.s.experiments.values())
-        for a, b, score in similar_pairs(exps, SHARES_CONDITIONS_THRESHOLD):
+        pairs = similar_pairs(exps, SHARES_CONDITIONS_THRESHOLD)
+        for a, b, score in top_k_pairs(pairs, self.s.similarity_top_k):
             self.edge(
                 "derived:shares_conditions",
                 node_id("experiment", a),
@@ -494,7 +535,8 @@ def _state_for(session: Session, project_id: int) -> tuple[_State, bool]:
         state = per_engine.get(project_id)
         fresh = state is None or not _valid(session, state)
         if fresh:
-            state = _State(project_id=project_id)
+            k = _top_k.get(engine, DEFAULT_SIMILARITY_TOP_K)
+            state = _State(project_id=project_id, similarity_top_k=k)
             per_engine[project_id] = state
     assert state is not None
     return state, fresh
