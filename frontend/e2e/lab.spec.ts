@@ -104,7 +104,7 @@ test("lab: #OA06 recalls the residue project's PSA history across projects", asy
   await page.goto("/overview");
   await page.getByRole("combobox", { name: "프로젝트 전환" }).selectOption(String(acids!.id));
   await expect(page.getByRole("heading", { level: 1 })).toContainText("유기산");
-  await page.getByRole("link", { name: "Research AI" }).click();
+  await page.getByRole("link", { name: "Research AI", exact: true }).click();
   await page.getByRole("combobox", { name: /실험/ }).first().selectOption(String(oa06));
   const card = page.getByTestId("precedents");
   await expect(card.getByRole("heading", { name: "과거에 같은 증상이 있었다" })).toBeVisible();
