@@ -963,7 +963,8 @@ def _result_views_many(
             .where(AnalysisResult.id.in_(_latest_ids(unique[start : start + _IN_CHUNK])))
             .order_by(AnalysisResult.experiment_id, AnalysisResult.kind)
         )
-        for rid, exp_id, kind, method_version, parameters, flags, output in rows:
+        for rid, exp_id, kind_text, method_version, parameters, flags, output in rows:
+            kind = cast(ResultKind, kind_text)  # the column only holds ResultKind values
             out[exp_id][kind] = ResultView(
                 id=rid,
                 kind=kind,
