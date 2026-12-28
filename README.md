@@ -131,7 +131,6 @@ BioPilot은 한국인 솔로 창업자 **김태균 ([lifst-coder](https://github
 - 구조와 계약: [ARCHITECTURE.md](ARCHITECTURE.md)
 - 성능(1000 실험): [PERFORMANCE.md](PERFORMANCE.md) · 보안·견고성: [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
 - 시드 시나리오: [backend/app/seed/SCENARIO.md](backend/app/seed/SCENARIO.md)
-- 라이선스: [MIT](LICENSE)
 
 ---
 
@@ -229,4 +228,3 @@ BioPilot is built by Korean solo founder **김태균 ([lifst-coder](https://gith
 - Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Performance (1,000 experiments): [PERFORMANCE.md](PERFORMANCE.md) · Security review: [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
 - Seed scenario: [backend/app/seed/SCENARIO.md](backend/app/seed/SCENARIO.md)
-- License: [MIT](LICENSE)
