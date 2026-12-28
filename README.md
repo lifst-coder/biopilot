@@ -11,13 +11,6 @@ An ELN for analytical chemistry labs that keeps not only what was done, but why 
 **Live demo** (read-only, no backend):  
 **https://lifst-coder.github.io/biopilot/?scenario=lab**
 
-<!-- Demo GIF placeholder: replace the comment below with docs/images/demo.gif when a recording is ready.
-![BioPilot demo](docs/images/demo.gif)
--->
-
-> **Demo GIF** — slot reserved. Drop a short recording at `docs/images/demo.gif` and uncomment the image above.  
-> **데모 GIF** — 자리만 비워 두었습니다. 녹화본을 `docs/images/demo.gif`에 넣고 위 주석을 해제하면 됩니다.
-
 ---
 
 ## 한국어
