@@ -1,4 +1,4 @@
-"""Enforces module boundaries (docs/internal/CLAUDE.md §모듈 경계) by static import analysis.
+"""Enforces module boundaries (CLAUDE.md §모듈 경계) by static import analysis.
 
 * Layer order ELN → Memory → Analysis → Partner: a module may only depend on the
   modules listed in ``ALLOWED`` (lower layers).

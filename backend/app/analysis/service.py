@@ -99,7 +99,7 @@ from app.core.errors import NotFoundError
 from app.eln import service as eln
 from app.eln.schemas import DATASET_NUMERIC_COLUMNS, ConditionBlock, DatasetOut
 
-__all__ = ["METHOD_VERSIONS"]  # re-exported: docs/internal/CLAUDE.md cites METHOD_VERSIONS
+__all__ = ["METHOD_VERSIONS"]  # re-exported: CLAUDE.md cites METHOD_VERSIONS
 
 _OUTPUT_ADAPTER: TypeAdapter[AnalysisOutput] = TypeAdapter(AnalysisOutput)
 
@@ -275,7 +275,7 @@ def _frame(session: Session, dataset: DatasetOut, *, check: bool = True) -> pd.D
 
     With ``check`` (default) every contract numeric column must hold finite numbers:
     an empty cell, ``nan`` or ``inf`` raises :class:`ValueError` naming the rows, which
-    the caller reports in ``skipped`` instead of computing a NaN result (ISSUES P1-3).
+    the caller reports in ``skipped`` instead of computing a NaN result.
     """
     frame = pd.read_csv(io.StringIO(eln.get_dataset_content(session, dataset.id)))
     if check:
@@ -1120,7 +1120,7 @@ def compare(session: Session, a: int, b: int) -> MetricsComparison:
                 tested.append(len(per_analyte))
         per_analyte.append(delta)
     # ``tested`` holds only analytes whose Welch test produced a p-value; an underflowed
-    # p = 0.0 is a real (very small) p-value and must not become 1.0 (ISSUES P1-5).
+    # p = 0.0 is a real (very small) p-value and must not become 1.0.
     adjusted = calc.holm_adjust(
         [1.0 if (p := per_analyte[i].p_value) is None else p for i in tested]
     )

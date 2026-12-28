@@ -54,7 +54,7 @@ def _sqlite_changes(session: Session) -> int:
 
 
 def test_search_and_recall_never_write(session: Session, seeded: dict[str, int]) -> None:
-    """ISSUES P1-7: GET search/recall run no DDL, no watermark upsert, no index rows."""
+    """GET search/recall run no DDL, no watermark upsert, no index rows."""
     pid = seeded["project"]
     watermark = search_index.indexed_watermark(session, pid)  # the seed commit indexed it
     assert watermark is not None and watermark > 0

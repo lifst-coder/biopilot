@@ -8,7 +8,7 @@ The four screens of this feature must work on the lab seed with real data:
 3. failure archive — #014 → #015 failed, #016 resolved; GCB failed three times;
 4. Critic precedents — #OA06 gets the residue PSA history, #024 gets #OA06.
 
-Numbers are checked as ranges (docs/internal/CLAUDE.md §6).
+Numbers are checked as ranges (CLAUDE.md §6).
 """
 
 from __future__ import annotations
@@ -160,7 +160,7 @@ def test_024_precedents_include_the_organic_acid_sorbent_failure(
 def test_tests_proposal_edges_are_the_seven_follow_ups(
     lab_session: Session, lab: SeedResult
 ) -> None:
-    """ISSUES P1-10: MEM-1 ``tests_proposal`` links each accepted/modified decision to
+    """MEM-1 ``tests_proposal`` links each accepted/modified decision to
     the experiment that carried it out (ground truth: ``followed_by`` in the history).
 
     The links come from Partner's ``implementing_changes``, the decision day and the

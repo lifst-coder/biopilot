@@ -1,6 +1,6 @@
 """Composition root: connects higher-layer services to Memory's fact ports.
 
-Memory may only depend on ELN (docs/internal/CLAUDE.md §2), yet its diff, recall and knowledge
+Memory may only depend on ELN (CLAUDE.md §2), yet its diff, recall and knowledge
 graph must show stored Analysis results and Partner records. Memory therefore
 defines :class:`app.memory.schemas.FactProvider`; this module — which, like
 ``app/main.py`` and ``app/models_registry.py``, sits outside every feature module —

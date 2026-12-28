@@ -10,7 +10,7 @@ audit log: ``memory_index_state`` stores the last indexed event id per project i
 same transaction as the index rows. Other databases use an in-Python scan of the same
 documents.
 
-Reads never write (ISSUES P1-7). :func:`sync` — DDL, watermark upsert, index rows — runs
+Reads never write. :func:`sync` — DDL, watermark upsert, index rows — runs
 only from write paths: the commit of any transaction that recorded audit events (same
 transaction, :func:`install_sync_on_commit`), application start-up (after seeding) and
 ``POST /api/memory/search-index/sync``. :func:`search` is read-only: it queries the FTS

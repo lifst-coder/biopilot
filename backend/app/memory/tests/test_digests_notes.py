@@ -25,7 +25,7 @@ def test_grounding_allows_rounding_and_rejects_invented() -> None:
 
 
 def test_grounding_keeps_sign_and_thousands_separator() -> None:
-    """Regression (ISSUES P1-1): Memory ignored signs and read ``"1,000"`` as 1.0."""
+    """Regression: Memory ignored signs and read ``"1,000"`` as 1.0."""
     src = ["회수율 변화 −27.1%p", "면적 1,000", "희석 1.0배"]
     assert ungrounded_numbers("회수율 27.1%p 감소 (-27.1%p)", src) == []
     assert ungrounded_numbers("회수율 +27.1%p 증가", src) == ["+27.1%p"]

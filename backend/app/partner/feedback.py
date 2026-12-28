@@ -44,7 +44,7 @@ _NUMBER_WITH_UNIT = re.compile(r"^([-+]?\d+(?:\.\d+)?)\s*([a-zµ%]+)?$")
 
 
 def _loose(value: object) -> str:
-    """Value normalised for paraphrase-resistant comparison (ISSUES P1-8).
+    """Value normalised for paraphrase-resistant comparison.
 
     NFKC, lower case, unicode minus/×/superscripts folded, whitespace removed;
     a lone number with an optional unit word keeps only the number (``"5 min"`` ≡ ``5``
@@ -168,7 +168,7 @@ class DecisionMemory:
     def dismissed_controls(self, experiment_id: int) -> set[str]:
         """Controls rejected as scientifically unnecessary or already done *for this experiment*.
 
-        The judgement is about one experiment's data (ISSUES P1-8): it no longer silences
+        The judgement is about one experiment's data: it no longer silences
         the control for every later experiment of the project.
         """
         return {

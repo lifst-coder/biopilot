@@ -72,7 +72,7 @@ python -m app.seed                                           # 앱과 같은 기
 
 - 결측: 미보고 피크 행(#002 S-07 thiabendazole, #OA11 S-07 fumaric acid), 미주입(#OA03 S-05), 시퀀스 중단(#012 S-07~S-10).
 - 이상치: 이중 첨가(#007 S-04), 간섭(#013 CAL-03 imidacloprid), 첨가 오류(#OA06 S-03 citric acid). 원본 보존, 제거하지 않는다.
-- 숫자 칸을 비워 두는 결측은 쓰지 않는다 — 현재 Analysis가 NaN을 처리하지 않는다([docs/internal/CHANGES_REQUESTED.md](../../../docs/internal/CHANGES_REQUESTED.md)).
+- 숫자 칸을 비워 두는 결측은 쓰지 않는다 — 현재 Analysis가 NaN을 처리하지 않는다.
 
 ## 결정 이력과 반복 금지 검증
 
@@ -98,5 +98,4 @@ python -m app.seed                                           # 앱과 같은 기
 기각 사유는 저장된 rationale 앞에 `[예산]`처럼 붙는다. `repeat_probes`는 "그대로 다시 비판하면 기각된 제안의
 계기가 데이터에 남아 있는" 실험이며(모든 기각에 하나 이상), `test_critic_does_not_repeat_rejected_proposals`가
 Partner가 같은 프로젝트 안에서 그 제안을 반복하지 않음을 검사한다.
-결정 시각(`created_at`)은 시드 실행 시각이고 감사 actor는 `user`다 — Partner `decide()`가 고정값을 쓴다
-([docs/internal/CHANGES_REQUESTED.md](../../../docs/internal/CHANGES_REQUESTED.md)).
+결정 시각(`created_at`)은 시드 실행 시각이고 감사 actor는 `user`다 — Partner `decide()`가 고정값을 쓴다.

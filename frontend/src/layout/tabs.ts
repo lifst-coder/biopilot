@@ -1,4 +1,4 @@
-/** Tab registry. Each tab is owned by one feature folder (see docs/internal/CLAUDE.md 병렬 작업 규칙). */
+/** Tab registry. Each tab is owned by one feature folder (see CLAUDE.md 병렬 작업 규칙). */
 export interface TabDef {
   path: string;
   label: string;

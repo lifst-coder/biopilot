@@ -75,7 +75,6 @@ cd backend && BIOPILOT_SEED_PROFILE=lab BIOPILOT_DATABASE_URL=sqlite:///./lab.db
 - **공개 데모는 읽기 전용이다.** 조회, 추천 질문, 리포트 내려받기, 예시 프로토콜 조건 추출은 된다. 저장·기각 입력은 "데모 · 읽기 전용" 안내가 뜬다. 기각 사유를 직접 넣고 비판을 다시 돌리려면 로컬 실행이 필요하다.
 - **인증·권한은 없다.** 단일 연구실 데모 범위다. 공개 서버에 올리려면 앞단에 인증이 필요하다.
 - **qc-validator**는 브라우저에서 단독 실행되는 별도 도구다. 본편 CI·Pages에는 아직 연결되어 있지 않다.
-- 알려진 한계와 백로그는 [docs/internal/ISSUES.md](docs/internal/ISSUES.md)에 있다.
 
 ### 화면
 
@@ -132,14 +131,13 @@ cd frontend && E2E_PYTHON=../backend/.venv/bin/python npm run e2e
 
 ### Built with an AI team
 
-BioPilot은 한국인 솔로 창업자 **김태균 ([lifst-coder](https://github.com/lifst-coder))** 이 AI 팀과 함께 만들었다. 모듈별 세션이 병렬로 작업했고, 경계·계약·테스트 규칙은 [docs/internal/CLAUDE.md](docs/internal/CLAUDE.md)에 남아 있다. 사람은 제품 판단과 연구실 이야기를 맡고, AI 팀은 구현·측정·문서화를 맡았다.
+BioPilot은 한국인 솔로 창업자 **김태균 ([lifst-coder](https://github.com/lifst-coder))** 이 AI 팀과 함께 만들었다. 모듈별 세션이 병렬로 작업했고, 경계·계약·테스트 규칙은 [CLAUDE.md](CLAUDE.md)에 남아 있다. 사람은 제품 판단과 연구실 이야기를 맡고, AI 팀은 구현·측정·문서화를 맡았다.
 
 ### 더 읽을 것
 
 - 구조와 계약: [ARCHITECTURE.md](ARCHITECTURE.md)
 - 성능(1000 실험): [PERFORMANCE.md](PERFORMANCE.md) · 보안·견고성: [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
 - 시드 시나리오: [backend/app/seed/SCENARIO.md](backend/app/seed/SCENARIO.md)
-- 내부 작업 문서: [docs/internal/](docs/internal/README.md)
 - 라이선스: [MIT](LICENSE)
 
 ---
@@ -197,7 +195,6 @@ Backend-less demo locally: `cd frontend && npm run demo:export && npm run dev:de
 - **The public demo is read-only.** Browsing, suggested questions, report download, and example protocol extraction work. Writes show a “demo · read-only” notice. To reject a proposal with a reason and re-run the critic, run locally.
 - **There is no authentication.** That is intentional for a single-lab demo. A public deployment needs an auth proxy in front.
 - **qc-validator** is a separate in-browser tool. It is not wired into this repo’s CI or Pages deploy yet.
-- Known limits and the backlog live in [docs/internal/ISSUES.md](docs/internal/ISSUES.md).
 
 ### Screens
 
@@ -232,12 +229,11 @@ Batch QC tool: [qc-validator/README.md](qc-validator/README.md) (open `qc-valida
 
 ### Built with an AI team
 
-BioPilot is built by Korean solo founder **김태균 ([lifst-coder](https://github.com/lifst-coder))** with an AI team. Module sessions worked in parallel; the boundary, contract, and test rules are in [docs/internal/CLAUDE.md](docs/internal/CLAUDE.md). The founder owns product judgment and the lab story. The AI team owns implementation, measurement, and documentation.
+BioPilot is built by Korean solo founder **김태균 ([lifst-coder](https://github.com/lifst-coder))** with an AI team. Module sessions worked in parallel; the boundary, contract, and test rules are in [CLAUDE.md](CLAUDE.md). The founder owns product judgment and the lab story. The AI team owns implementation, measurement, and documentation.
 
 ### Further reading
 
 - Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Performance (1,000 experiments): [PERFORMANCE.md](PERFORMANCE.md) · Security review: [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
 - Seed scenario: [backend/app/seed/SCENARIO.md](backend/app/seed/SCENARIO.md)
-- Internal working notes: [docs/internal/](docs/internal/README.md)
 - License: [MIT](LICENSE)

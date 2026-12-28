@@ -82,7 +82,7 @@ PLACEHOLDER_MARKERS: tuple[str, ...] = ("researcher-defined", "연구자 정의"
 def implementing_changes(
     changes: Iterable[ProposalChange], modifications: Iterable[ProposalChange] = ()
 ) -> list[ProposalChange]:
-    """Condition-block changes a follow-up experiment would carry (ISSUES P1-10).
+    """Condition-block changes a follow-up experiment would carry.
 
     A ``modify`` decision's modifications are the researcher's version of the proposal,
     so when given they replace the proposed changes. Design descriptors (``design``,
@@ -318,7 +318,7 @@ DESIGNS_FOR_CONTROL: dict[str, tuple[str, ...]] = {
 #:
 #: Phrases, not bare nouns: a bare "배치" (batch — also "placement") or "부담" matched
 #: rationales that only mention a validation batch or a cost burden and wrongly marked
-#: them as a sample-workload constraint (ISSUES P1-8). Instrument *schedule* phrases
+#: them as a sample-workload constraint. Instrument *schedule* phrases
 #: ("기기 일정", "재주입 슬롯") mark the injection constraint, so designs that need
 #: extra injections are not offered as the alternative to a rejected re-injection.
 RESOURCE_KEYWORDS: dict[str, tuple[str, ...]] = {

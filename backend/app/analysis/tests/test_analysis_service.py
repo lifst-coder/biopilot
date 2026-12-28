@@ -79,7 +79,7 @@ def test_trend_covers_all_experiments(session: Session, seeded: dict[str, int]) 
     assert [t.code for t in trend] == [f"#0{n}" for n in range(18, 25)]
     no_recovery = {t.code for t in trend if t.recovery_mean_pct is None}
     assert no_recovery == {"#021", "#023"}
-    # ISSUES P1-4: info flags (loq_above_lowest_level) are counted apart from flag_count.
+    # Info flags (loq_above_lowest_level) are counted apart from flag_count.
     for t in trend:
         flags = service.get_metrics(session, t.experiment_id).flags
         assert t.flag_count == sum(1 for f in flags if f.severity != "info")
@@ -399,7 +399,7 @@ def test_report_renders_stored_values(session: Session, seeded: dict[str, int]) 
 def test_missing_or_non_finite_numbers_are_never_stored(
     session: Session, seeded: dict[str, int], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """ISSUES P1-3: an empty/NaN/inf numeric cell is reported in ``skipped``, not stored.
+    """An empty/NaN/inf numeric cell is reported in ``skipped``, not stored.
 
     ELN rejects such cells at upload; this simulates a dataset stored before that check
     by serving a CSV with a blank ``analyte_area`` and an ``inf`` ``is_area``.
@@ -448,7 +448,7 @@ def test_non_finite_output_is_not_stored(
 def test_holm_keeps_an_underflowed_zero_p_value(
     session: Session, seeded: dict[str, int], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """ISSUES P1-5: p = 0.0 (underflow) is the smallest p, not 1.0."""
+    """A p-value of 0.0 (underflow) is the smallest p, not 1.0."""
     real = service.calc.welch_t_test
 
     def zero_p(*args: object, **kwargs: object) -> service.calc.WelchResult:

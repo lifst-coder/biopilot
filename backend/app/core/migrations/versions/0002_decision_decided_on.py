@@ -2,7 +2,7 @@
 
 ``partner_decisions.decided_on`` (nullable ``Date``): the day the researcher decided,
 which can precede the row's ``created_at`` when a lab history is back-filled (seed lab
-profile, ISSUES P1-9). Existing rows keep ``NULL`` (= decided when recorded).
+profile). Existing rows keep ``NULL`` (= decided when recorded).
 
 Revision ID: 0002_decision_decided_on
 Revises: 0001_baseline

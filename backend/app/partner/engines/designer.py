@@ -416,7 +416,7 @@ def _select_for_control(
     for d in memory.decisions:
         # A rejection holds project-wide (the researcher declined that change set). An
         # acceptance/modification only settles the control for the experiment it was
-        # decided on (ISSUES P1-8): a later experiment with the same symptom gets the
+        # decided on: a later experiment with the same symptom gets the
         # control offered again instead of being silenced forever.
         if not d.rejected and d.experiment_id != ctx.experiment.id:
             continue

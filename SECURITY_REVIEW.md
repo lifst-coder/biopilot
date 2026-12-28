@@ -214,7 +214,7 @@ Records 5.3–6.0 → 1.3–1.9 s, 실패 아카이브 12.8 → 2.0 s, recall 6.
 ## 9. Dependabot
 
 `.github/dependabot.yml` — `pip`(`/backend`), `npm`(`/frontend`) 매주 월요일, `github-actions` 매월. minor·patch는 생태계별
-한 PR로 묶고, 주요 버전은 개별 PR(§2의 vite·vitest·react-router). 커밋 접두사 `ci`([docs/internal/CLAUDE.md](docs/internal/CLAUDE.md) §4). 보안 업데이트는 저장소
+한 PR로 묶고, 주요 버전은 개별 PR(§2의 vite·vitest·react-router). 커밋 접두사 `ci`([CLAUDE.md](CLAUDE.md) §4). 보안 업데이트는 저장소
 Settings → Code security에서 "Dependabot security updates"를 켜야 별도로 열린다.
 
 ## 10. 남은 위험 (고치지 않음)

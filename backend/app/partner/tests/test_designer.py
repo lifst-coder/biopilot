@@ -184,7 +184,7 @@ def test_modified_proposal_is_not_reproposed(session: Session, seeded: dict[str,
 def test_calibration_type_proposals_stay_in_contract_domain(
     session: Session, seeded: dict[str, int]
 ) -> None:
-    """ISSUES P1-2: every proposed ``calibration_type`` is a value Analysis/ELN accept.
+    """Every proposed ``calibration_type`` is a value Analysis/ELN accept.
 
     ``pre_post_spike`` compares the solvent and matrix-matched curves; it quantifies with
     the matrix-matched curve and records the comparison under ``curves_compared``.
@@ -236,7 +236,7 @@ def test_feedback_helpers() -> None:
     assert classify_rationale("모름") == ("other", [])
 
 
-# ------------------------------------------------- ISSUES P1-8: feedback limits
+# ------------------------------------------------- Feedback limits
 
 
 def test_rationale_keywords_are_phrases_not_bare_nouns() -> None:
@@ -303,7 +303,7 @@ def test_scientific_dismissal_is_scoped_to_its_experiment(
     assert "pre_post_spike" not in templates and "standard_addition" in templates
 
 
-# ------------------------------------------- ISSUES P1-9 / P1-10: decision records
+# ------------------------------------------- Decision records
 
 
 def test_decision_actor_and_day(session: Session, seeded: dict[str, int]) -> None:
