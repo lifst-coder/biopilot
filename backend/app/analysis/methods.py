@@ -1,7 +1,7 @@
 """Method versions and formula sheets (stored with every result; shown in reports).
 
 Bump the version in :data:`METHOD_VERSIONS` whenever the stored output shape or the
-numerical procedure of a kind changes (CLAUDE.md §3). The formula text here must
+numerical procedure of a kind changes (docs/internal/CLAUDE.md §3). The formula text here must
 match :mod:`app.analysis.calculations` — it is documentation, never evaluated.
 """
 

@@ -1,4 +1,4 @@
-"""Checks for the absolute principles in CLAUDE.md §2."""
+"""Checks for the absolute principles in docs/internal/CLAUDE.md §2."""
 
 from __future__ import annotations
 

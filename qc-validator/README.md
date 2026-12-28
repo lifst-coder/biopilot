@@ -19,7 +19,7 @@ BioPilot 본편은 실험 기록을 쌓고 왜 그렇게 했는지를 기억하�
 연결은 한 방향이다: 이 도구가 **원자료만** 본편 계약(`calibration@1`, `recovery@1`)으로 내보내고, 본편이 올린 원본에서 다시 계산한다.
 같은 원자료에 대해 두 구현의 기울기·절편·R²·회수율이 일치하는지는 `scripts/verify_eln_bridge.py`로 확인한다.
 
-이 도구에만 있는 점검(바탕, 머무름 시간, 중복, 필수 QC, 검량선 진단)을 본편 L3로 옮기는 일은 [CHANGES_REQUESTED.md](../CHANGES_REQUESTED.md)에 요청으로 남겼다.
+이 도구에만 있는 점검(바탕, 머무름 시간, 중복, 필수 QC, 검량선 진단)을 본편 L3로 옮기는 일은 [docs/internal/CHANGES_REQUESTED.md](../docs/internal/CHANGES_REQUESTED.md)에 요청으로 남겼다.
 
 ## 바로 실행
 
@@ -81,4 +81,4 @@ backend/.venv/bin/python qc-validator/scripts/verify_eln_bridge.py out/ B04-SPIK
 - 한 행이 한 주입의 한 분석물인 긴 형식만 지원한다. 구형 .xls와 넓은 형식은 지원하지 않는다.
 - 직선 모형만 정량에 쓴다. 2차 모형은 비선형성 진단에만 쓴다.
 - LLM 연결은 Claude Artifact로 게시했을 때만 동작하고, 실제 호출은 자동 시험에 포함되지 않았다. 로컬에서는 규칙 기반 진단만 동작한다.
-- CI와 GitHub Pages에는 아직 연결되지 않았다(공유 파일이라 [CHANGES_REQUESTED.md](../CHANGES_REQUESTED.md)에 요청으로 남김). 시험은 위 명령으로 직접 실행한다.
+- CI와 GitHub Pages에는 아직 연결되지 않았다(공유 파일이라 [docs/internal/CHANGES_REQUESTED.md](../docs/internal/CHANGES_REQUESTED.md)에 요청으로 남김). 시험은 위 명령으로 직접 실행한다.

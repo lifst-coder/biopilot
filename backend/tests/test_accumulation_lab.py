@@ -8,7 +8,7 @@ The four screens of this feature must work on the lab seed with real data:
 3. failure archive — #014 → #015 failed, #016 resolved; GCB failed three times;
 4. Critic precedents — #OA06 gets the residue PSA history, #024 gets #OA06.
 
-Numbers are checked as ranges (CLAUDE.md §6).
+Numbers are checked as ranges (docs/internal/CLAUDE.md §6).
 """
 
 from __future__ import annotations

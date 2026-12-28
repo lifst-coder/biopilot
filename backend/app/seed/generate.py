@@ -25,7 +25,7 @@ Noise model (designs)
 * Real-lab defects are explicit in each design: ``missing`` rows (unreported peaks),
   ``skipped`` injections (broken vial), ``injected`` (sequence aborted) and
   ``outliers`` (double spike, interference). Numeric cells are never blank because the
-  analysis service does not accept NaN yet (see CHANGES_REQUESTED.md).
+  analysis service does not accept NaN yet (see docs/internal/CHANGES_REQUESTED.md).
 
 The *apparent* recovery ``R`` already contains everything the IS does not correct
 (adsorption losses, uncompensated ESI suppression); the generator does not simulate

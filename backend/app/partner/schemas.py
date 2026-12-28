@@ -1,9 +1,9 @@
 """Pydantic schemas for the Partner layer.
 
 ``CritiqueDraft`` is the single output schema shared by the rules engine and the
-Claude engine (CLAUDE.md §2: both modes use the same schema). The same holds for
+Claude engine (docs/internal/CLAUDE.md §2: both modes use the same schema). The same holds for
 ``AskDraft`` (Q&A). Every field added here is *additive*: existing response fields
-keep their names and meaning (CLAUDE.md §3, shared contracts).
+keep their names and meaning (docs/internal/CLAUDE.md §3, shared contracts).
 """
 
 from __future__ import annotations

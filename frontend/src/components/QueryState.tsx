@@ -12,7 +12,7 @@ export function isDemoNotice(error: unknown): boolean {
   return error instanceof ApiError && DEMO_ERROR_CODES.has(error.code);
 }
 
-/** What the user can do about a failed request, by backend error code (CLAUDE.md §3 envelope). */
+/** What the user can do about a failed request, by backend error code (docs/internal/CLAUDE.md §3 envelope). */
 const NEXT_STEP: Record<string, string> = {
   not_found: "찾는 기록이 없습니다 — 다른 실험을 고르거나 헤더에서 프로젝트를 확인하세요.",
   validation_failed: "입력값을 고친 뒤 다시 시도하세요.",

@@ -1,4 +1,4 @@
-"""ORM models for the ELN layer. Original records are immutable (see CLAUDE.md §2).
+"""ORM models for the ELN layer. Original records are immutable (see docs/internal/CLAUDE.md §2).
 
 Corrections never edit an original: they are new rows (addenda, metadata revisions,
 re-uploaded datasets, new template versions), each with an audit event.

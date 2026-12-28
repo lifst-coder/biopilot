@@ -1,7 +1,7 @@
 # Memory: 지식 그래프 · 출처 포함 diff · 검색/회상 · 유사 실험 (MEM-1–8)
 
 ## 요약
-TASKS.md의 Memory 항목 MEM-1–8을 모두 구현했고, 아래 기능을 추가했다.
+[TASKS.md](TASKS.md)의 Memory 항목 MEM-1–8을 모두 구현했고, 아래 기능을 추가했다.
 수정 범위는 `backend/app/memory/**`와 Overview 탭의 그래프·검색 영역이다. 공유 파일 변경은 최소한으로 하고 모두 아래에 적었다.
 
 | 영역 | 내용 |

@@ -11,7 +11,7 @@ Checks, in order:
    rejected condition values are never used afterwards;
 5. the scenario (protocol history, maintenance stop, failed reproduction, operator
    habits, cross-project links) is visible in the computed numbers — as ranges
-   (CLAUDE.md §6), never as exact values.
+   (docs/internal/CLAUDE.md §6), never as exact values.
 """
 
 from __future__ import annotations

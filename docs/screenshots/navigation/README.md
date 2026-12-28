@@ -122,4 +122,4 @@
 |---|---|
 | 그래프 축 글자·지식 그래프 노드 글자 자체를 링크로 | SVG 글자. 점·노드를 누르면 이미 그 실험으로 간다 |
 | `기각 사유 반영: P3 대체`의 제안 번호 링크 | P3은 다른 실험(#009)의 제안. 결정 이력에서 사유와 함께 이미 보인다 |
-| Records·Protocols에서 Partner 패널의 컨텍스트 | 공용 선택 규칙(`?exp=` 없으면 최근 실험)은 그대로 두었다(FINAL_CHECK §5와 같은 판단) |
+| Records·Protocols에서 Partner 패널의 컨텍스트 | 공용 선택 규칙(`?exp=` 없으면 최근 실험)은 그대로 두었다([docs/internal/FINAL_CHECK.md](../../internal/FINAL_CHECK.md) §5와 같은 판단) |

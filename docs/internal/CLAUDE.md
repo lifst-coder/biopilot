@@ -2,7 +2,7 @@
 
 BioPilot은 AI Research Partner다: **ELN → Research Memory → Scientific Analysis → AI Partner**.
 여러 세션이 이 저장소에서 **병렬로** 작업한다. 아래 규칙은 그 병렬 작업이 깨지지 않게 하기 위한 것이다.
-구조와 계약의 상세는 [ARCHITECTURE.md](ARCHITECTURE.md), 집어갈 작업은 [TASKS.md](TASKS.md).
+구조와 계약의 상세는 [ARCHITECTURE.md](../../ARCHITECTURE.md), 집어갈 작업은 [TASKS.md](TASKS.md).
 
 ## 1. 절대 원칙 (변경 금지)
 

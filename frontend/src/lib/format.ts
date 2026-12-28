@@ -1,6 +1,6 @@
 /**
  * Number/date formatting. Formatting only — never arithmetic on measurements
- * (CLAUDE.md §2: calculations happen in the backend).
+ * (docs/internal/CLAUDE.md §2: calculations happen in the backend).
  */
 
 const EMPTY = "—";

@@ -1,7 +1,7 @@
 """Pydantic schemas (API contract + cross-module DTOs) for the ELN layer.
 
 Other modules may import anything defined (or re-exported) here. Field *additions* are
-free; removals/renames go through CHANGES_REQUESTED.md (CLAUDE.md §3).
+free; removals/renames go through docs/internal/CHANGES_REQUESTED.md (docs/internal/CLAUDE.md §3).
 """
 
 from __future__ import annotations
