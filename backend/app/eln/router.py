@@ -615,7 +615,8 @@ async def upload_attachment_file(
 
 
 # Excluded from the OpenAPI contract: tests/test_contract.py calls every GET path with a
-# fixed set of path params and has no ``file_id`` (see docs/internal/CHANGES_REQUESTED.md). The URL is
+# fixed set of path params and has no ``file_id``
+# (see docs/internal/CHANGES_REQUESTED.md). The URL is
 # exposed to the UI as ``AttachmentFileOut.download_url``.
 @router.get("/attachment-files/{file_id}/content", include_in_schema=False)
 def download_attachment_file(file_id: int, session: Session = Depends(get_session)) -> Response:

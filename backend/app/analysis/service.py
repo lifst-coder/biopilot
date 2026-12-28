@@ -99,7 +99,7 @@ from app.core.errors import NotFoundError
 from app.eln import service as eln
 from app.eln.schemas import DATASET_NUMERIC_COLUMNS, ConditionBlock, DatasetOut
 
-__all__ = ["METHOD_VERSIONS"]  # re-exported: docs/internal/CLAUDE.md refers to service.METHOD_VERSIONS
+__all__ = ["METHOD_VERSIONS"]  # re-exported: docs/internal/CLAUDE.md cites METHOD_VERSIONS
 
 _OUTPUT_ADAPTER: TypeAdapter[AnalysisOutput] = TypeAdapter(AnalysisOutput)
 
