@@ -1,7 +1,7 @@
 # ARCHITECTURE
 
 BioPilot = **ELN + Research Memory + Scientific Analysis + AI Partner**.
-작업 규칙은 [CLAUDE.md](CLAUDE.md), 남은 작업은 [TASKS.md](TASKS.md).
+작업 규칙은 [CLAUDE.md](CLAUDE.md).
 
 ## 1. 4레이어 데이터 흐름
 

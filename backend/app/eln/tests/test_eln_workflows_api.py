@@ -446,7 +446,7 @@ def test_metadata_patch_rules(client: TestClient) -> None:
 def test_concurrent_metadata_patch_is_409_not_500(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """ISSUES P1-6: two PATCHes that compute the same revision number → 409, not 500.
+    """Two PATCHes that compute the same revision number → 409, not 500.
 
     The race is reproduced by making the second request read the revision count the
     first one saw (a stale ``count``), so its insert collides on ``uq_experiment_rev``.

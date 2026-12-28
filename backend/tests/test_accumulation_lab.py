@@ -160,7 +160,7 @@ def test_024_precedents_include_the_organic_acid_sorbent_failure(
 def test_tests_proposal_edges_are_the_seven_follow_ups(
     lab_session: Session, lab: SeedResult
 ) -> None:
-    """ISSUES P1-10: MEM-1 ``tests_proposal`` links each accepted/modified decision to
+    """MEM-1 ``tests_proposal`` links each accepted/modified decision to
     the experiment that carried it out (ground truth: ``followed_by`` in the history).
 
     The links come from Partner's ``implementing_changes``, the decision day and the

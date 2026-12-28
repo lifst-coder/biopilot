@@ -115,7 +115,7 @@ def test_proposal_tests_matching(session: Session, seeded: dict[str, int]) -> No
 def test_proposal_tests_uses_decision_day_and_any_parent(
     session: Session, seeded: dict[str, int]
 ) -> None:
-    """ISSUES P1-10: a back-filled decision dates the proposal; lineage is not required.
+    """A back-filled decision dates the proposal; lineage is not required.
 
     #019 changes pH relative to #018. A proposal *on #024* (not #019's parent) decided
     the day before #019 is tested by it; decided the same day or later it is not, even

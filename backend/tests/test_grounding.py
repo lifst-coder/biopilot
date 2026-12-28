@@ -138,7 +138,7 @@ def test_source_text_quantities_round_and_keep_sign_and_unit() -> None:
 
 
 def test_thousands_separator_is_not_a_decimal_comma() -> None:
-    """Regression (ISSUES P1-1): Memory once read ``"1,000"`` as 1.0."""
+    """Regression: Memory once read ``"1,000"`` as 1.0."""
     assert ungrounded_numbers("면적 1,000", ["면적 1.0"]) == ["1,000"]
     assert ungrounded_numbers("면적 1.0", ["면적 1,000"]) == ["1.0"]
     assert ungrounded_numbers("70,120 범위", ["허용 70,120"]) == []

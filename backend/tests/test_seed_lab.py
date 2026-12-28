@@ -297,7 +297,7 @@ def test_decisions_are_recorded_right_after_their_critique(
 def test_decisions_are_seed_actions_dated_on_their_experiment(
     lab_session: Session, lab: SeedResult, lab_spec: SeedSpec
 ) -> None:
-    """ISSUES P1-9: the 14 back-filled decisions are seed records with their own day.
+    """The 14 back-filled decisions are seed records with their own day.
 
     Not ``actor="user"`` on the day the seed ran: the audit actor is ``seed`` like every
     other seeded record, and ``decided_on`` is the decided experiment's date (before
@@ -387,7 +387,7 @@ def test_follow_up_experiments_implement_the_decision(
         conditions = follow.condition_block.model_dump()
         for change in applied:
             assert _same_value(conditions.get(change.key), change.value), (d.id, change.key)
-        # Partner names the same changes as what a follow-up implements (ISSUES P1-10)
+        # Partner names the same changes as what a follow-up implements
         assert [(c.key, c.value) for c in p.implementing_changes] == [
             (c.key, c.value) for c in applied if c.value != "researcher-defined"
         ], d.id

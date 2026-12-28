@@ -85,7 +85,7 @@ def test_claude_invalid_design_falls_back(
 def test_claude_calibration_type_outside_domain_falls_back(
     session: Session, seeded: dict[str, int], fake_gateway_factory
 ) -> None:
-    """ISSUES P1-2: ``calibration_type`` is solvent | matrix-matched | standard-addition."""
+    """``calibration_type`` is solvent | matrix-matched | standard-addition."""
     mixed = ProposalDraft(
         title="두 곡선 비교",
         description="d",
@@ -190,7 +190,7 @@ def test_rules_gateway_reports_rules() -> None:
 def test_claude_restating_a_rejected_proposal_falls_back(
     session: Session, seeded: dict[str, int], fake_gateway_factory
 ) -> None:
-    """ISSUES P1-8: exact-signature matching let a respelled value slip through."""
+    """Exact-signature matching let a respelled value slip through."""
     pending = service.list_proposals(session, seeded["project"], experiment_id=seeded["#024"])
     rejected = next(p for p in pending if p.design and p.design.template_id == "pre_post_spike")
     service.decide(session, rejected.id, DecisionCreate(action="reject", rationale="블랭크 없음"))

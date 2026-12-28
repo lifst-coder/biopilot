@@ -2,7 +2,7 @@
 
 BioPilot은 AI Research Partner다: **ELN → Research Memory → Scientific Analysis → AI Partner**.
 여러 세션이 이 저장소에서 **병렬로** 작업한다. 아래 규칙은 그 병렬 작업이 깨지지 않게 하기 위한 것이다.
-구조와 계약의 상세는 [ARCHITECTURE.md](ARCHITECTURE.md), 집어갈 작업은 [TASKS.md](TASKS.md).
+구조와 계약의 상세는 [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## 1. 절대 원칙 (변경 금지)
 
@@ -47,7 +47,7 @@ backend/app/
 
 ## 3. 병렬 작업 규칙
 
-> **자기 모듈 폴더와 자기 화면 탭만 수정한다. 다른 모듈에 필요한 변경은 CHANGES_REQUESTED.md에 적는다.**
+> **자기 모듈 폴더와 자기 화면 탭만 수정한다. 다른 모듈에 필요한 변경은 GitHub 이슈로 요청한다.**
 
 | 담당 | 수정 가능 경로 |
 |---|---|
@@ -58,7 +58,7 @@ backend/app/
 | Frontend Shell | `frontend/src/{layout,components,lib,styles}/**`, `frontend/src/App.tsx`, Overview 탭 `frontend/src/features/overview/**` |
 
 - 공유 파일(`app/core/**`, `app/main.py`, `app/models_registry.py`, `app/wiring.py`, `app/seed/**`, `frontend/src/api/queries.ts`,
-  `frontend/src/api/types.ts`, CI, 이 문서)은 **직접 고치지 말고** CHANGES_REQUESTED.md에 요청을 적는다.
+  `frontend/src/api/types.ts`, CI, 이 문서)은 **직접 고치지 말고** GitHub 이슈로 요청한다.
   예외: 자기 모듈의 새 라우터/모델을 등록하는 **한 줄 추가**는 허용 (`main.py`, `models_registry.py`),
   자기 모듈 엔드포인트용 훅을 `queries.ts`의 자기 섹션 끝에 추가하는 것은 허용.
 - **생성 파일** `backend/openapi.json`, `frontend/src/api/schema.d.ts`는 손으로 고치지 않는다.
@@ -69,7 +69,7 @@ backend/app/
   revision 디렉터리 `app/core/migrations/versions/`는 core 소유지만 revision **추가**는 각 모듈이 한다.
   `tests/test_migrations.py`와 CI `alembic check`가 모델과 revision의 일치를 검사한다.
 - 저장된 결과의 출력 형태가 바뀌면 `analysis/service.py`의 `METHOD_VERSIONS`를 올린다(예: `calibration@2`).
-- 공유 계약(엔드포인트 경로·응답 필드)을 **삭제/이름변경**하지 않는다. 필드 추가는 자유, 제거는 CHANGES_REQUESTED.md로.
+- 공유 계약(엔드포인트 경로·응답 필드)을 **삭제/이름변경**하지 않는다. 필드 추가는 자유, 제거는 GitHub 이슈로 요청한다.
 
 ## 4. 커밋 규칙
 
